@@ -45,3 +45,11 @@ class JudgmentCreate(BaseModel):
 class ReviseIn(BaseModel):
     entries: dict[int, list[str]] = Field(..., description="改判后的各步错误码（整份替换）")
     note: Optional[str] = None
+
+
+class BatchPublishIn(BaseModel):
+    judgment_ids: list[str] = Field(
+        ...,
+        min_length=1,
+        description="同一题目下的判定 ID 列表，每位考生恰好一份；按列表顺序返回新单号",
+    )
